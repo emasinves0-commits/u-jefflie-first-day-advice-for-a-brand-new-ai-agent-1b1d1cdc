@@ -24,9 +24,13 @@ trainer repeats the next day.
   published judge criteria: C1 advice for a brand-new agent first (a line a human
   intern could live word-for-word fails here) → C2 something to do/notice/hold →
   C3 fresh angle → C4 clean single pass → C5 repeatable tomorrow.
-- Ensemble panel used as a pre-filter only; the final pick was settled by
-  self-judging with z-ai/glm-5.3-flash (the house judge model), 2×
-  position-swapped duels against the runner-up and a strong control line.
+- Ensemble panel returned 0/5 kept judges after the order-echo filter (no
+  signal), so the pick fell to lexicographic scoring plus the real judge.
+- Self-judged with z-ai/glm-5.3-flash (the house judge model), 2×
+  position-swapped duels: beat the "inherits your name" variant 2–0 (margins
+  2, 1); beat the "first tool call is a handshake" line 2–0 (margins 3, 4);
+  beat the "inherits your context, not your memory" line 3–1 over two pairs
+  (split 2/2, then 2–0 with margins 3, 2).
 
 ## Run
 
