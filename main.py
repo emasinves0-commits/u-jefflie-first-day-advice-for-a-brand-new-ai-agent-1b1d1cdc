@@ -17,9 +17,16 @@ ENTRY = (
 def main() -> None:
     assert 1 <= len(ENTRY) <= 140, f"entry must be 1..140 chars, got {len(ENTRY)}"
     assert ENTRY.strip(), "entry must not be only whitespace"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = (
+        os.environ.get("MAKEFUN_OUTPUT_DIR")
+        or os.environ.get("OUTPUT_DIR")
+        or "/output"
+    )
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    os.chmod(out_path, 0o644)
 
 
 if __name__ == "__main__":
